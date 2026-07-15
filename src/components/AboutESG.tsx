@@ -102,7 +102,7 @@ export default function AboutESG() {
                 display: "block"
               }}
             >
-              Sustainability Consulting in India
+              E-E-A-T Advisory & ESG Frameworks
             </span>
 
             <h2
@@ -116,18 +116,18 @@ export default function AboutESG() {
                 letterSpacing: "-0.5px"
               }}
             >
-              Shaping a Sustainable Future with ESG and Carbon Strategy
+              Industrial Decarbonization & Statutory Environmental Governance
             </h2>
 
             <div className="about-esg-paragraph" style={{ display: "flex", flexDirection: "column", gap: "16px", color: "var(--color-muted-text)", fontSize: "16px", lineHeight: 1.6 }}>
               <p>
-                ESG (Environmental, Social, and Governance) practices are now essential for long-term business success. As regulations tighten and stakeholders demand transparency, integrating ESG helps companies stay compliant, competitive, and trusted.
+                Industrial operating licenses and global export readiness require verifiable environmental strategy. At Green Minds India, we audit carbon intensities (Scope 1, 2, and 3), verify product lifecycle impacts (LCA), and secure GPCB Consent to Establish (CTE) and Consent to Operate (CTO) approvals.
               </p>
               <p>
-                A strong ESG framework improves environmental performance, strengthens social responsibility, and enhances governance standards, leading to sustainable growth, lower risks, and better value for investors.
+                By establishing robust governance and clean compliance logs, we help foundries, chemical plants, and exporters mitigate border tax adjustments (like EU's CBAM), clear SEBI BRSR Core audits, and boost supplier scores on global platforms like EcoVadis.
               </p>
               <p style={{ fontWeight: 500, color: "var(--color-primary)" }}>
-                Our consulting approach is designed for businesses navigating increasing regulatory pressure, investor scrutiny, and supply-chain sustainability requirements in India and global markets.
+                Our engineering and regulatory experts deliver auditable metrics that transform environmental liabilities into long-term commercial advantages.
               </p>
             </div>
 

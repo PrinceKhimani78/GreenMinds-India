@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Greenminds India | Carbon Footprint Calculator & Compliance Engine",
-  description: "Calculate, analyze, and offset your organization's ecological footprint. ESG reporting, GPCB audits, and CBAM compliance estimations.",
+  title: "Green Minds India | ESG & Sustainability Consultants",
+  description: "Environmental & Sustainability Consultants in Gujarat. Green Minds India delivers ESG advisory, GPCB approvals, BRSR reporting, Carbon Footprint Assessment, CBAM compliance, and EcoVadis consulting.",
 };
 
 export default function RootLayout({
@@ -23,8 +27,55 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${outfit.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          id="hydration-cleaner"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const clean = (el) => {
+                  if (el.removeAttribute) {
+                    el.removeAttribute('bis_skin_checked');
+                    el.removeAttribute('bis_status');
+                  }
+                };
+                document.addEventListener('DOMContentLoaded', () => {
+                  document.querySelectorAll('[bis_skin_checked], [bis_status]').forEach(clean);
+                });
+                const observer = new MutationObserver((mutations) => {
+                  mutations.forEach((m) => {
+                    if (m.type === 'attributes' && m.target.removeAttribute) {
+                      m.target.removeAttribute('bis_skin_checked');
+                      m.target.removeAttribute('bis_status');
+                    }
+                    if (m.type === 'childList') {
+                      m.addedNodes.forEach((n) => {
+                        if (n.nodeType === 1) {
+                          if (n.removeAttribute) {
+                            n.removeAttribute('bis_skin_checked');
+                            n.removeAttribute('bis_status');
+                          }
+                          n.querySelectorAll('[bis_skin_checked], [bis_status]').forEach(clean);
+                        }
+                      });
+                    }
+                  });
+                });
+                observer.observe(document.documentElement, {
+                  attributes: true,
+                  childList: true,
+                  subtree: true,
+                  attributeFilter: ['bis_skin_checked', 'bis_status']
+                });
+              })();
+            `
+          }}
+        />
+      </head>
+      <body suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

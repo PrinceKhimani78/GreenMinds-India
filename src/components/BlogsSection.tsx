@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,24 +19,28 @@ export default function BlogsSection() {
   const blogs = [
     {
       id: 1,
+      slug: "scope-3-emissions-indian-industry",
       title: "Understanding Scope 3 Emissions in Indian Industry",
       tags: ["Carbon Accounting", "Scope 3"],
       desc: "An in-depth look at value chain greenhouse gas footprints. Learn how to map downstream logistics and supplier activities to comply with emerging environmental guidelines."
     },
     {
       id: 2,
+      slug: "cbam-readiness-checklist-exporters",
       title: "CBAM Readiness Checklist for Exporters",
       tags: ["CBAM", "Export Policy"],
       desc: "Key checkpoints for manufacturers supplying carbon-intensive goods to the EU. Avoid carbon boundary border adjustment tax penalties by tracking compliance audit files."
     },
     {
       id: 3,
+      slug: "gpcb-clearances-operating-consents",
       title: "GPCB Clearances: A Guide to Operating Consents",
       tags: ["Compliance", "GPCB Consents"],
       desc: "Step-by-step assistance for securing Consent to Establish (CTE) and Consent to Operate (CTO). Speed up board approvals with precise operational metrics checklists."
     },
     {
       id: 4,
+      slug: "ecovadis-rating-score-improvements",
       title: "EcoVadis Rating: Actionable Score Improvements",
       tags: ["EcoVadis", "ESG Ratings"],
       desc: "Practical strategies to boost environmental compliance scores. Identify gaps in documentation policies to progress toward Gold or Platinum accreditations."
@@ -222,7 +227,8 @@ export default function BlogsSection() {
             const isCenter = offset === 0;
 
             return (
-              <div
+              <Link
+                href={`/blog/${blog.slug}`}
                 key={blog.id}
                 style={{
                   width: "100%",
@@ -239,7 +245,8 @@ export default function BlogsSection() {
                   boxSizing: "border-box",
                   transform: isCenter ? "scale(1)" : "scale(0.88)",
                   opacity: isCenter ? 1 : 0.45,
-                  transition: "transform 350ms cubic-bezier(0.23, 1, 0.32, 1), opacity 350ms ease"
+                  transition: "transform 350ms cubic-bezier(0.23, 1, 0.32, 1), opacity 350ms ease",
+                  textDecoration: "none"
                 }}
                 className={`blog-card ${isCenter ? "center-card" : ""}`}
               >
@@ -309,7 +316,7 @@ export default function BlogsSection() {
                 >
                   {blog.desc}
                 </p>
-              </div>
+              </Link>
             );
           })}
         </div>

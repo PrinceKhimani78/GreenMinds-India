@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Phone, Instagram, MessageCircle, Facebook, Linkedin, CornerDownRight } from "lucide-react";
+import { AccentHighlight } from "./PremiumHeroHeading";
 
 export default function Hero() {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -76,18 +77,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-            style={{
-              fontSize: "clamp(38px, 5.5vw, 64px)",
-              color: "var(--color-primary)",
-              lineHeight: 1.15,
-              fontWeight: 800,
-              fontFamily: "'Outfit', sans-serif",
-              letterSpacing: "-1px"
-            }}
+            className="phh-root"
           >
-            Environmental <br />
-            & Sustainability <br />
-            Consultant
+            Enterprise Sustainability &amp; <AccentHighlight>Sustainable Growth</AccentHighlight><br />
+            Advisory
           </motion.h1>
 
           {/* Subheading Description */}
@@ -96,14 +89,14 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.23, 1, 0.32, 1] }}
             style={{
-              fontSize: "18px",
-              lineHeight: 1.5,
+              fontSize: "16.5px",
+              lineHeight: 1.55,
               color: "var(--color-muted-text)",
               fontWeight: 500,
-              maxWidth: "500px"
+              maxWidth: "580px"
             }}
           >
-            Making sustainability solutions accessible to every industry.
+            Green Minds India helps manufacturers, foundries, chemical plants, and exporters navigate GPCB consents, compute Scope 1-3 carbon footprints, and complete global compliance audits (CBAM, BRSR, EcoVadis). We turn regulatory requirements into trade advantages.
           </motion.p>
 
           {/* Stat Badges */}
