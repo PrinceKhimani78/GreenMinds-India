@@ -2,43 +2,51 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 100;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = target.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+  const pathname = usePathname() || "";
+  const isExternal = pathname === "/about" || pathname.startsWith("/blog") || pathname === "/comparison" || pathname.startsWith("/services") || pathname.startsWith("/certifications");
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 100;
+        const bodyRect = document.body.getBoundingClientRect().top;
+        const elementRect = target.getBoundingClientRect().top;
+        const elementPosition = elementRect - bodyRect;
+        const offsetPosition = elementPosition - offset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+      }
     }
   };
 
   const quickLinks = [
-    { name: "Home", href: "#hero" },
-    { name: "About Us", href: "#about-esg" },
-    { name: "Our Services", href: "#services" },
-    { name: "Why Us", href: "#why-choose" },
-    { name: "Contact Us", href: "#contact" },
-    { name: "Blogs", href: "#blogs" }
+    { name: "Home", href: isExternal ? "/" : "#hero" },
+    { name: "About Us", href: "/about" },
+    { name: "Services", href: isExternal ? "/#services" : "#services" },
+    { name: "Industries", href: isExternal ? "/#why-choose" : "#why-choose" },
+    { name: "Certifications", href: "/certifications" },
+    { name: "Blogs", href: "/blog" },
+    { name: "Contact Us", href: isExternal ? "/#contact" : "#contact" }
   ];
 
   const servicesLinks = [
-    { name: "Carbon Footprint Assessment", href: "#services" },
-    { name: "CBAM Advisory", href: "#services" },
-    { name: "EcoVadis Certification", href: "#services" },
-    { name: "Sustainability Reporting", href: "#services" },
-    { name: "GPCB Compliance", href: "#services" },
-    { name: "BRSR Reporting", href: "#services" },
-    { name: "CCTS Compliance & Carbon", href: "#services" },
-    { name: "CCTS Offset Mechanism", href: "#services" }
+    { name: "Carbon Footprint Assessment", href: "/services/carbon-footprint-assessment" },
+    { name: "ESG Consulting", href: "/services/esg-consulting" },
+    { name: "CBAM Advisory", href: "/services/cbam-advisory" },
+    { name: "EcoVadis Certification", href: "/services/ecovadis-consulting" },
+    { name: "GPCB Compliance", href: "/services/gpcb-compliance" },
+    { name: "BRSR Reporting", href: "/services/brsr-reporting" },
+    { name: "ISO Certifications", href: "/services/iso-certifications" },
+    { name: "Net Zero Strategy", href: "/services/net-zero-strategy" }
   ];
 
   return (
@@ -172,14 +180,14 @@ export default function Footer() {
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px" }}>
                 {quickLinks.map((link) => (
                   <li key={link.name}>
-                    <a
+                    <Link
                       href={link.href}
                       onClick={(e) => handleScrollTo(e, link.href)}
                       className="f-link"
                       style={{ color: "rgba(255, 255, 255, 0.8)", transition: "color 150ms ease", textDecoration: "none" }}
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -203,14 +211,14 @@ export default function Footer() {
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
                 {servicesLinks.map((link) => (
                   <li key={link.name}>
-                    <a
+                    <Link
                       href={link.href}
                       onClick={(e) => handleScrollTo(e, link.href)}
                       className="f-link"
                       style={{ color: "rgba(255, 255, 255, 0.8)", transition: "color 150ms ease", textDecoration: "none" }}
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

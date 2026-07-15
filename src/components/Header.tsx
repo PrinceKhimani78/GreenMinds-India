@@ -2,12 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,30 +20,49 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const pathname = usePathname() || "";
+
+  const isExternal = pathname === "/about" || pathname.startsWith("/blog") || pathname === "/comparison" || pathname.startsWith("/services") || pathname.startsWith("/certifications") || pathname === "/contact";
+
+  const servicesList = [
+    { name: "Carbon Footprint Assessment", href: "/services/carbon-footprint-assessment" },
+    { name: "ESG Consulting", href: "/services/esg-consulting" },
+    { name: "CBAM Advisory", href: "/services/cbam-advisory" },
+    { name: "BRSR Reporting", href: "/services/brsr-reporting" },
+    { name: "EcoVadis Consulting", href: "/services/ecovadis-consulting" },
+    { name: "GPCB Compliance", href: "/services/gpcb-compliance" },
+    { name: "ISO Certifications", href: "/services/iso-certifications" },
+    { name: "Net Zero Strategy", href: "/services/net-zero-strategy" }
+  ];
+
   const navItems = [
-    { name: "Home", href: "#hero" },
-    { name: "About Us", href: "#about-esg" },
-    { name: "Solutions", href: "#timeline" },
-    { name: "Our Services", href: "#services" },
-    { name: "Why Us", href: "#why-choose" },
-    { name: "Calculator", href: "#calculator" },
+    { name: "Home", href: isExternal ? "/" : "#hero" },
+    { name: "About Us", href: "/about" },
+    { name: "Services", href: isExternal ? "/#services" : "#services" },
+    { name: "Certifications", href: "/certifications" },
+    { name: "Blogs", href: "/blog" },
+    { name: "Contact", href: "/contact" }
   ];
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setIsOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 100; // Account for the floating header
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = target.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      setIsOpen(false);
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 100; // Account for the floating header
+        const bodyRect = document.body.getBoundingClientRect().top;
+        const elementRect = target.getBoundingClientRect().top;
+        const elementPosition = elementRect - bodyRect;
+        const offsetPosition = elementPosition - offset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+      }
+    } else {
+      setIsOpen(false);
     }
   };
 
@@ -74,7 +96,7 @@ export default function Header() {
           }}
         >
           {/* Logo */}
-          <a href="#" onClick={(e) => handleScrollTo(e, "#hero")} style={{ display: "flex", alignItems: "center" }}>
+          <Link href={isExternal ? "/" : "#hero"} onClick={(e) => handleScrollTo(e, isExternal ? "/" : "#hero")} style={{ display: "flex", alignItems: "center" }}>
             <Image
               src="/images/logo-full.png"
               alt="Greenminds India"
@@ -83,7 +105,7 @@ export default function Header() {
               priority
               style={{ objectFit: "contain" }}
             />
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links */}
           <nav
@@ -99,31 +121,76 @@ export default function Header() {
                 listStyle: "none",
               }}
             >
-              {navItems.map((item) => (
-                <li key={item.name}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleScrollTo(e, item.href)}
-                    style={{
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      color: "var(--color-primary)",
-                      transition: "color 200ms ease",
-                    }}
-                    className="nav-link"
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              ))}
+              {navItems.map((item) => {
+                if (item.name === "Services") {
+                  return (
+                    <li key={item.name} className="nav-item-dropdown-wrapper">
+                      <div
+                        style={{
+                          fontSize: "14px",
+                          fontWeight: 600,
+                          color: "var(--color-primary)",
+                          transition: "color 200ms ease",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "4px"
+                        }}
+                        className="nav-link dropdown-trigger-btn"
+                      >
+                        Services <span className="chevron-icon">▼</span>
+                      </div>
+                      
+                      <ul className="dropdown-menu-list">
+                        {servicesList.map((service) => (
+                          <li key={service.name}>
+                            <Link
+                              href={service.href}
+                              style={{
+                                fontSize: "13px",
+                                fontWeight: 600,
+                                color: "var(--color-primary)",
+                                display: "block",
+                                padding: "8px 12px",
+                                borderRadius: "8px",
+                                transition: "all 200ms ease"
+                              }}
+                              className="dropdown-item-link"
+                            >
+                              {service.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
+                      onClick={(e) => handleScrollTo(e, item.href)}
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        color: "var(--color-primary)",
+                        transition: "color 200ms ease",
+                      }}
+                      className="nav-link"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           {/* CTA Button */}
           <div style={{ display: "none" }} className="desktop-nav">
-            <a
-              href="#calculator"
-              onClick={(e) => handleScrollTo(e, "#calculator")}
+            <Link
+              href={isExternal ? "/#calculator" : "#calculator"}
+              onClick={(e) => handleScrollTo(e, isExternal ? "/#calculator" : "#calculator")}
               className="btn btn-primary"
               style={{
                 display: "inline-flex",
@@ -138,7 +205,7 @@ export default function Header() {
             >
               Get Free Estimate
               <ArrowRight size={14} />
-            </a>
+            </Link>
           </div>
 
           {/* Hamburger Menu Icon */}
@@ -208,30 +275,95 @@ export default function Header() {
                     listStyle: "none",
                   }}
                 >
-                  {navItems.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        onClick={(e) => handleScrollTo(e, item.href)}
-                        style={{
-                          fontSize: "20px",
-                          fontWeight: 700,
-                          color: "var(--color-primary)",
-                          display: "block",
-                          padding: "8px 0",
-                        }}
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
+                  {navItems.map((item) => {
+                    if (item.name === "Services") {
+                      return (
+                        <li key={item.name}>
+                          <button
+                            onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                            style={{
+                              background: "transparent",
+                              border: "none",
+                              outline: "none",
+                              fontSize: "20px",
+                              fontWeight: 700,
+                              color: "var(--color-primary)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              width: "100%",
+                              padding: "8px 0",
+                              textAlign: "left",
+                              cursor: "pointer"
+                            }}
+                          >
+                            <span>Services</span>
+                            <span style={{ 
+                              fontSize: "14px", 
+                              transform: mobileServicesOpen ? "rotate(90deg)" : "rotate(0deg)", 
+                              transition: "transform 200ms ease" 
+                            }}>
+                              ▶
+                            </span>
+                          </button>
+                          
+                          {mobileServicesOpen && (
+                            <ul style={{ 
+                              paddingLeft: "16px", 
+                              display: "flex", 
+                              flexDirection: "column", 
+                              gap: "12px", 
+                              marginTop: "10px", 
+                              listStyle: "none",
+                              borderLeft: "2px solid var(--color-border)"
+                            }}>
+                              {servicesList.map((service) => (
+                                <li key={service.name}>
+                                  <Link
+                                    href={service.href}
+                                    onClick={() => setIsOpen(false)}
+                                    style={{ 
+                                      fontSize: "15px", 
+                                      fontWeight: 600, 
+                                      color: "var(--color-muted-text)", 
+                                      display: "block",
+                                      padding: "4px 0" 
+                                    }}
+                                  >
+                                    {service.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      );
+                    }
+                    return (
+                      <li key={item.name}>
+                        <Link
+                          href={item.href}
+                          onClick={(e) => handleScrollTo(e, item.href)}
+                          style={{
+                            fontSize: "20px",
+                            fontWeight: 700,
+                            color: "var(--color-primary)",
+                            display: "block",
+                            padding: "8px 0",
+                          }}
+                        >
+                          {item.name}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </nav>
 
               <div style={{ marginTop: "auto" }}>
-                <a
-                  href="#calculator"
-                  onClick={(e) => handleScrollTo(e, "#calculator")}
+                <Link
+                  href={isExternal ? "/#calculator" : "#calculator"}
+                  onClick={(e) => handleScrollTo(e, isExternal ? "/#calculator" : "#calculator")}
                   className="btn btn-primary"
                   style={{
                     width: "100%",
@@ -242,7 +374,7 @@ export default function Header() {
                 >
                   Calculate Now
                   <ArrowRight size={16} />
-                </a>
+                </Link>
               </div>
             </motion.div>
           </motion.div>
@@ -260,6 +392,53 @@ export default function Header() {
         }
         .nav-link:hover {
           color: var(--color-secondary) !important;
+        }
+
+        .nav-item-dropdown-wrapper {
+          position: relative;
+          padding-bottom: 12px;
+          margin-bottom: -12px;
+        }
+        .dropdown-menu-list {
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%) translateY(10px);
+          background: rgba(255, 255, 255, 0.98);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(15, 89, 69, 0.12);
+          box-shadow: 0 10px 30px rgba(15, 33, 18, 0.08);
+          border-radius: 12px;
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          min-width: 250px;
+          opacity: 0;
+          pointer-events: none;
+          transition: all 250ms cubic-bezier(0.25, 1, 0.5, 1);
+          list-style: none;
+          margin: 0;
+          z-index: 100;
+        }
+        .nav-item-dropdown-wrapper:hover .dropdown-menu-list {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-item-link:hover {
+          background: rgba(15, 89, 69, 0.05);
+          color: var(--color-secondary) !important;
+        }
+        .chevron-icon {
+          font-size: 8px;
+          transition: transform 250ms ease;
+          display: inline-block;
+          margin-left: 2px;
+        }
+        .nav-item-dropdown-wrapper:hover .chevron-icon {
+          transform: rotate(180deg);
         }
       `}</style>
     </>
